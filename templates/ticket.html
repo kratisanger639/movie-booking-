@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CinePlex • Ticket</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:
+    radial-gradient(circle at top, #111827, #000);
+
+    color:white;
+    padding:20px;
+}
+
+/* MAIN CARD */
+.ticket{
+    width:100%;
+    max-width:520px;
+
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.1);
+    backdrop-filter:blur(20px);
+
+    padding:30px;
+    border-radius:25px;
+
+    box-shadow:0 20px 60px rgba(0,0,0,0.6);
+
+    animation:fadeUp 0.6s ease;
+}
+
+/* HEADER */
+.header{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.header h1{
+    color:#22c55e;
+    font-size:26px;
+}
+
+.sub{
+    color:#94a3b8;
+    font-size:14px;
+}
+
+/* MOVIE NAME */
+.movie{
+    margin-top:15px;
+    font-size:24px;
+    font-weight:700;
+    text-align:center;
+
+    color:white;
+}
+
+/* DETAILS GRID */
+.details{
+    margin-top:25px;
+
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+}
+
+.card{
+    background:rgba(255,255,255,0.05);
+    padding:14px;
+    border-radius:14px;
+
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-4px);
+    background:rgba(255,255,255,0.08);
+}
+
+.label{
+    font-size:12px;
+    color:#94a3b8;
+}
+
+.value{
+    font-size:16px;
+    font-weight:600;
+    margin-top:5px;
+}
+
+/* QR */
+.qr{
+    margin-top:25px;
+    text-align:center;
+}
+
+.qr img{
+    width:180px;
+    height:180px;
+
+    background:white;
+    padding:10px;
+    border-radius:15px;
+
+    box-shadow:0 15px 40px rgba(0,0,0,0.5);
+}
+
+/* TOTAL */
+.total{
+    margin-top:20px;
+    text-align:center;
+
+    font-size:18px;
+    font-weight:700;
+
+    color:#22c55e;
+}
+
+/* BUTTON */
+.btn{
+    margin-top:25px;
+    width:100%;
+
+    padding:14px;
+
+    border:none;
+    border-radius:14px;
+
+    font-size:16px;
+    font-weight:600;
+
+    color:white;
+    cursor:pointer;
+
+    background:linear-gradient(135deg,#22c55e,#15803d);
+
+    transition:0.3s;
+}
+
+.btn:hover{
+    transform:translateY(-4px);
+}
+
+/* ANIMATION */
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(25px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* MOBILE */
+@media(max-width:500px){
+    .details{
+        grid-template-columns:1fr;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="ticket">
+
+    <div class="header">
+        <h1>🎟 Booking Confirmed</h1>
+        <div class="sub">Your movie ticket is ready</div>
+    </div>
+
+    <div class="movie">{{ movie }}</div>
+
+    <div class="details">
+
+        <div class="card">
+            <div class="label">💺 Seats</div>
+            <div class="value">{{ seats }}</div>
+        </div>
+
+        <div class="card">
+            <div class="label">📅 Date</div>
+            <div class="value">{{ date }}</div>
+        </div>
+
+        <div class="card">
+            <div class="label">⏰ Time</div>
+            <div class="value">{{ time }}</div>
+        </div>
+
+        <div class="card">
+            <div class="label">🎬 Theatre</div>
+            <div class="value">CinePlex</div>
+        </div>
+
+    </div>
+
+    <div class="qr">
+        <img id="qr">
+    </div>
+
+    <div class="total">
+        💰 Total Paid: ₹{{ total }}
+    </div>
+
+    <button class="btn" onclick="window.print()">
+        ⬇ Download / Print Ticket
+    </button>
+
+</div>
+
+<script>
+window.onload = function(){
+
+    let movie = "{{ movie }}";
+    let seats = "{{ seats }}";
+    let date = "{{ date }}";
+    let time = "{{ time }}";
+
+    let qrData = `Movie:${movie},Seats:${seats},Date:${date},Time:${time}`;
+
+    document.getElementById("qr").src =
+    "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data="
+    + encodeURIComponent(qrData);
+};
+</script>
+
+</body>
+</html>

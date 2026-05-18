@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CinePlex • Seats</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* ================= RESET ================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    overflow-x:hidden;
+    color:white;
+}
+
+/* ================= BACKGROUND ================= */
+
+body.seat-page{
+    min-height:100vh;
+
+    background:
+    linear-gradient(rgba(0,0,0,0.82), rgba(0,0,0,0.9)),
+    url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=1600&auto=format&fit=crop')
+    no-repeat center center/cover;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+
+    padding:20px;
+}
+
+/* ================= TOP HEADER ================= */
+
+.top-bar{
+    width:100%;
+    max-width:1400px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    margin-bottom:20px;
+}
+
+.logo{
+    font-size:34px;
+    font-weight:700;
+
+    background:linear-gradient(135deg,#ef4444,#f97316);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.timer-box{
+    background:rgba(0,0,0,0.6);
+
+    border:1px solid rgba(255,255,255,0.1);
+
+    padding:14px 22px;
+
+    border-radius:14px;
+
+    backdrop-filter:blur(10px);
+
+    box-shadow:0 0 25px rgba(34,197,94,0.25);
+}
+
+.timer-box span{
+    color:#22c55e;
+    font-weight:700;
+    font-size:22px;
+}
+
+/* ================= MAIN LAYOUT ================= */
+
+.main-layout{
+    width:100%;
+    max-width:1400px;
+
+    display:grid;
+    grid-template-columns: 1fr 360px;
+
+    gap:30px;
+}
+
+/* ================= LEFT SIDE ================= */
+
+.left-section{
+    background:rgba(15,23,42,0.7);
+
+    border:1px solid rgba(255,255,255,0.08);
+
+    border-radius:25px;
+
+    padding:30px;
+
+    backdrop-filter:blur(14px);
+}
+
+/* ================= MOVIE INFO ================= */
+
+.movie-info{
+    display:flex;
+    gap:25px;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+.movie-poster{
+    width:170px;
+    height:240px;
+
+    object-fit:cover;
+
+    border-radius:18px;
+
+    box-shadow:0 15px 35px rgba(0,0,0,0.6);
+}
+
+.movie-details h1{
+    font-size:40px;
+    margin-bottom:10px;
+}
+
+.movie-meta{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-top:15px;
+}
+
+.meta-box{
+    background:#1e293b;
+    padding:10px 16px;
+    border-radius:12px;
+    font-size:14px;
+    border:1px solid rgba(255,255,255,0.05);
+}
+
+/* ================= SCREEN ================= */
+
+.screen-wrapper{
+    margin-top:35px;
+    margin-bottom:40px;
+}
+
+.screen{
+    width:85%;
+    margin:auto;
+
+    background:
+    linear-gradient(to right,#cbd5e1,#ffffff,#cbd5e1);
+
+    color:#111827;
+
+    font-weight:700;
+
+    padding:18px;
+
+    border-radius:100px;
+
+    letter-spacing:4px;
+
+    box-shadow:
+    0 10px 40px rgba(255,255,255,0.3),
+    0 0 50px rgba(255,255,255,0.2);
+
+    transform:perspective(400px) rotateX(-8deg);
+}
+
+.screen-light{
+    width:70%;
+    height:40px;
+
+    margin:auto;
+
+    background:radial-gradient(
+        rgba(255,255,255,0.55),
+        transparent
+    );
+
+    filter:blur(12px);
+}
+
+/* ================= SEATS ================= */
+
+.seat-container{
+    margin-top:10px;
+}
+
+.row{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    margin:14px 0;
+}
+
+.row-label{
+    width:35px;
+
+    font-weight:700;
+    font-size:20px;
+
+    color:#facc15;
+}
+
+.gap{
+    width:50px;
+}
+
+.seat{
+    width:48px;
+    height:48px;
+
+    margin:6px;
+
+    border-radius:14px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:12px;
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:0.25s;
+
+    background:#334155;
+
+    border:2px solid transparent;
+}
+
+/* AVAILABLE */
+
+.seat:hover{
+    transform:translateY(-4px) scale(1.08);
+    background:#38bdf8;
+    box-shadow:0 0 18px rgba(56,189,248,0.7);
+}
+
+/* BOOKED = RED */
+
+.seat.booked{
+    background:#ef4444 !important;
+    cursor:not-allowed;
+
+    box-shadow:0 0 18px rgba(239,68,68,0.7);
+
+    opacity:0.9;
+}
+
+/* SELECTED = GREEN */
+
+.seat.selected{
+    background:#22c55e !important;
+
+    border-color:#bbf7d0;
+
+    color:white;
+
+    box-shadow:
+    0 0 20px rgba(34,197,94,0.9),
+    0 0 40px rgba(34,197,94,0.4);
+
+    transform:scale(1.08);
+}
+
+/* LOCKED = ORANGE */
+
+@keyframes pulseLock{
+
+    0%{
+        transform:scale(1);
+        box-shadow:0 0 8px orange;
+    }
+
+    50%{
+        transform:scale(1.08);
+        box-shadow:0 0 25px orange;
+    }
+
+    100%{
+        transform:scale(1);
+        box-shadow:0 0 8px orange;
+    }
+}
+
+.seat.locked{
+    background:orange !important;
+
+    color:black;
+
+    border-color:#fff3cd;
+
+    animation:pulseLock 1s infinite;
+}
+
+/* ================= LEGEND ================= */
+
+.legend{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+
+    flex-wrap:wrap;
+
+    margin-top:35px;
+}
+
+.legend-item{
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    background:#111827;
+
+    padding:10px 16px;
+
+    border-radius:12px;
+}
+
+.legend-box{
+    width:22px;
+    height:22px;
+    border-radius:6px;
+}
+
+.available-box{background:#334155;}
+.selected-box{background:#22c55e;}
+.booked-box{background:#ef4444;}
+.locked-box{background:orange;}
+
+/* ================= RIGHT SIDE ================= */
+
+.booking-panel{
+    background:rgba(15,23,42,0.8);
+
+    border:1px solid rgba(255,255,255,0.08);
+
+    border-radius:25px;
+
+    padding:28px;
+
+    backdrop-filter:blur(15px);
+
+    height:fit-content;
+
+    position:sticky;
+    top:20px;
+}
+
+.booking-panel h2{
+    margin-bottom:20px;
+    font-size:28px;
+}
+
+/* ================= SUMMARY ================= */
+
+.summary-card{
+    background:#111827;
+
+    border-radius:18px;
+
+    padding:18px;
+
+    margin-bottom:18px;
+}
+
+.summary-row{
+    display:flex;
+    justify-content:space-between;
+
+    margin:12px 0;
+
+    font-size:15px;
+}
+
+.summary-row span:last-child{
+    color:#22c55e;
+    font-weight:600;
+}
+
+.total-box{
+    margin-top:18px;
+
+    background:
+    linear-gradient(135deg,#22c55e,#15803d);
+
+    border-radius:18px;
+
+    padding:18px;
+
+    text-align:center;
+}
+
+.total-box h1{
+    font-size:42px;
+}
+
+/* ================= BUTTON ================= */
+
+#payBtn{
+    width:100%;
+
+    margin-top:20px;
+
+    padding:18px;
+
+    border:none;
+
+    border-radius:16px;
+
+    background:gray;
+
+    color:white;
+
+    font-size:18px;
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+#payBtn:enabled{
+
+    background:
+    linear-gradient(135deg,#ef4444,#b91c1c);
+
+    box-shadow:0 10px 25px rgba(239,68,68,0.5);
+}
+
+#payBtn:enabled:hover{
+    transform:translateY(-3px) scale(1.02);
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:1100px){
+
+    .main-layout{
+        grid-template-columns:1fr;
+    }
+
+    .booking-panel{
+        position:relative;
+        top:0;
+    }
+}
+
+@media(max-width:768px){
+
+    .movie-info{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .movie-poster{
+        width:220px;
+        height:300px;
+    }
+
+    .movie-details h1{
+        font-size:28px;
+    }
+
+    .seat{
+        width:38px;
+        height:38px;
+        margin:4px;
+        font-size:10px;
+    }
+
+    .gap{
+        width:20px;
+    }
+
+    .screen{
+        width:100%;
+        font-size:14px;
+    }
+}
+
+</style>
+</head>
+
+<body class="seat-page">
+
+<!-- TOP BAR -->
+
+<div class="top-bar">
+
+    <div class="logo">
+        🎬 CinePlex
+    </div>
+
+    <div class="timer-box">
+        ⏰ Time Left :
+        <span id="timer">05:00</span>
+    </div>
+
+</div>
+
+<div class="main-layout">
+
+    <!-- LEFT -->
+
+    <div class="left-section">
+
+        <!-- MOVIE INFO -->
+
+        <div class="movie-info">
+
+            <img
+            src="{{ movie['img'] }}"
+            class="movie-poster">
+
+            <div class="movie-details">
+
+                <h1>{{ movie['title'] }}</h1>
+
+                <div class="movie-meta">
+
+                    <div class="meta-box">
+                        🎭 Theatre :
+                        {{ request.args.get('theatre') }}
+                    </div>
+
+                    <div class="meta-box">
+                        🍿 Branch :
+                        {{ request.args.get('branch') }}
+                    </div>
+
+                    <div class="meta-box">
+                        📅 Date :
+                        {{ request.args.get('date') }}
+                    </div>
+
+                    <div class="meta-box">
+                        ⏰ Time :
+                        {{ request.args.get('time') }}
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- SCREEN -->
+
+        <div class="screen-wrapper">
+
+            <div class="screen">
+                ALL EYES THIS WAY
+            </div>
+
+            <div class="screen-light"></div>
+
+        </div>
+
+        <!-- SEATS -->
+
+        <div class="seat-container">
+
+            {% for r in ['A','B','C','D','E'] %}
+
+            <div class="row">
+
+                <span class="row-label">
+                    {{ r }}
+                </span>
+
+                {% for c in range(1,9) %}
+
+                    {% if c == 5 %}
+                        <div class="gap"></div>
+                    {% endif %}
+
+                    {% set id = r ~ c %}
+
+                    <div class="seat
+                        {% if id in booked_seats %} booked
+                        {% elif id in locked_seats %} locked
+                        {% endif %}"
+
+                        data-seat="{{ id }}"
+                        data-row="{{ r }}">
+
+                        {{ id }}
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        <!-- LEGEND -->
+
+        <div class="legend">
+
+            <div class="legend-item">
+                <div class="legend-box available-box"></div>
+                Available
+            </div>
+
+            <div class="legend-item">
+                <div class="legend-box selected-box"></div>
+                Selected
+            </div>
+
+            <div class="legend-item">
+                <div class="legend-box booked-box"></div>
+                Booked
+            </div>
+
+            <div class="legend-item">
+                <div class="legend-box locked-box"></div>
+                Locked
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- RIGHT PANEL -->
+
+    <div class="booking-panel">
+
+        <h2>🎟 Booking Summary</h2>
+
+        <div class="summary-card">
+
+            <div class="summary-row">
+                <span>Movie</span>
+                <span>{{ movie['title'] }}</span>
+            </div>
+
+            <div class="summary-row">
+                <span>Seats</span>
+                <span id="seatList">None</span>
+            </div>
+
+            <div class="summary-row">
+                <span>Tickets</span>
+                <span id="ticketCount">0</span>
+            </div>
+
+        </div>
+
+        <div class="total-box">
+
+            <p>Total Amount</p>
+
+            <h1>
+                ₹<span id="total">0</span>
+            </h1>
+
+        </div>
+
+        <button id="payBtn" disabled>
+            💳 Proceed To Payment
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+let selected = [];
+
+const priceMap = {
+    A:300,
+    B:250,
+    C:200,
+    D:150,
+    E:150
+};
+
+/* ================= LOCK SEAT ================= */
+
+async function lockSeat(seatId){
+
+    const res = await fetch("/lock_seat",{
+
+        method:"POST",
+
+        headers:{
+            "Content-Type":"application/json"
+        },
+
+        body:JSON.stringify({
+
+            movie_id: {{ movie['id'] }},
+            seat: seatId,
+            time:new URLSearchParams(window.location.search).get("time")
+
+        })
+
+    });
+
+    return await res.json();
+}
+
+/* ================= TIMER ================= */
+
+let totalTime = 300;
+let timerStarted = false;
+
+function startTimer(){
+
+    if(timerStarted) return;
+
+    timerStarted = true;
+
+    const interval = setInterval(()=>{
+
+        let minutes = Math.floor(totalTime/60);
+
+        let seconds = totalTime%60;
+
+        document.getElementById("timer").innerText =
+        `${minutes}:${seconds < 10 ? "0" : ""}${seconds}`;
+
+        totalTime--;
+
+        if(totalTime < 0){
+
+            clearInterval(interval);
+
+            alert("⏰ Time expired. Seats released.");
+
+            location.reload();
+        }
+
+    },1000);
+}
+
+/* ================= SEAT CLICK ================= */
+
+document.querySelectorAll(".seat").forEach(seat=>{
+
+    if(!seat.classList.contains("booked")){
+
+        seat.onclick = async ()=>{
+
+            const id = seat.dataset.seat;
+            const row = seat.dataset.row;
+
+            /* UNSELECT */
+
+            if(selected.find(s=>s.id===id)){
+
+                seat.classList.remove("selected");
+
+                selected =
+                selected.filter(s=>s.id!==id);
+
+                updateUI();
+                return;
+            }
+
+            /* START TIMER */
+
+            if(selected.length===0){
+                startTimer();
+            }
+
+            /* LOCK */
+
+            const result = await lockSeat(id);
+
+            if(result.status !== "success"){
+
+                alert("❌ Seat already locked/booked");
+
+                seat.classList.add("locked");
+
+                return;
+            }
+
+            /* SELECT */
+
+            seat.classList.remove("locked");
+
+            seat.classList.add("selected");
+
+            selected.push({
+
+                id:id,
+                price:priceMap[row]
+
+            });
+
+            updateUI();
+        };
+    }
+});
+
+/* ================= UPDATE UI ================= */
+
+function updateUI(){
+
+    const seatNames =
+    selected.map(s=>s.id);
+
+    const total =
+    selected.reduce((sum,s)=>sum+s.price,0);
+
+    document.getElementById("seatList").innerText =
+    seatNames.join(", ") || "None";
+
+    document.getElementById("ticketCount").innerText =
+    selected.length;
+
+    document.getElementById("total").innerText =
+    total;
+
+    document.getElementById("payBtn").disabled =
+    selected.length===0;
+}
+
+/* ================= PAYMENT ================= */
+
+document.getElementById("payBtn").onclick = ()=>{
+
+    const seatNames =
+    selected.map(s=>s.id);
+
+    let total =
+    document.getElementById("total").innerText;
+
+    if(seatNames.length===0){
+
+        alert("Select seats first");
+
+        return;
+    }
+
+    // MOVIE DETAILS
+
+    let movieTitle = "{{ movie['title'] }}";
+
+    let movieId = "{{ movie['id'] }}";
+
+    // DATE & TIME
+
+    let selectedDate =
+    new URLSearchParams(window.location.search)
+    .get("date");
+
+    let selectedTime =
+    new URLSearchParams(window.location.search)
+    .get("time");
+
+    // SAVE
+
+    localStorage.setItem("movie", movieTitle);
+
+    localStorage.setItem("movie_id", movieId);
+
+    localStorage.setItem(
+        "seats",
+        seatNames.join(", ")
+    );
+
+    localStorage.setItem("date", selectedDate);
+
+    localStorage.setItem("time", selectedTime);
+
+    localStorage.setItem("total", total);
+
+    // REDIRECT
+
+    window.location.href = "/payment";
+};
+
+</script>
+
+</body>
+</html>

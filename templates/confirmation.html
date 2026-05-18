@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CinePlex • Booking Confirmed</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* ========================= */
+/* RESET */
+/* ========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+/* ========================= */
+/* BODY */
+/* ========================= */
+
+body{
+
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:30px;
+
+    background:
+    linear-gradient(rgba(0,0,0,0.75),rgba(0,0,0,0.9)),
+    url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=1600&auto=format&fit=crop')
+    no-repeat center center/cover;
+
+    color:white;
+
+    overflow-x:hidden;
+}
+
+/* ========================= */
+/* CARD */
+/* ========================= */
+
+.container{
+
+    width:100%;
+    max-width:950px;
+
+    background:rgba(15,23,42,0.88);
+
+    border:1px solid rgba(255,255,255,0.08);
+
+    backdrop-filter:blur(20px);
+
+    border-radius:32px;
+
+    overflow:hidden;
+
+    box-shadow:
+    0 20px 60px rgba(0,0,0,0.75);
+
+    animation:fadeUp .7s ease;
+}
+
+/* ========================= */
+/* TOP BANNER */
+/* ========================= */
+
+.top{
+
+    position:relative;
+
+    height:260px;
+
+    overflow:hidden;
+}
+
+.top img{
+
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+}
+
+.overlay{
+
+    position:absolute;
+    inset:0;
+
+    background:
+    linear-gradient(to top,
+    rgba(0,0,0,0.92),
+    rgba(0,0,0,0.2));
+}
+
+.success{
+
+    position:absolute;
+
+    bottom:30px;
+    left:35px;
+}
+
+.success h1{
+
+    font-size:42px;
+    margin-bottom:10px;
+
+    color:#22c55e;
+}
+
+.success p{
+
+    color:#e2e8f0;
+    font-size:16px;
+}
+
+/* ========================= */
+/* CONTENT */
+/* ========================= */
+
+.content{
+
+    display:grid;
+
+    grid-template-columns:1.2fr 0.8fr;
+
+    gap:30px;
+
+    padding:35px;
+}
+
+/* ========================= */
+/* DETAILS */
+/* ========================= */
+
+.ticket-box{
+
+    background:rgba(255,255,255,0.04);
+
+    border:1px solid rgba(255,255,255,0.06);
+
+    border-radius:24px;
+
+    padding:28px;
+}
+
+.ticket-title{
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    margin-bottom:25px;
+}
+
+.ticket-title h2{
+
+    font-size:28px;
+}
+
+.status{
+
+    padding:8px 14px;
+
+    border-radius:50px;
+
+    background:rgba(34,197,94,0.18);
+
+    color:#22c55e;
+
+    font-size:13px;
+    font-weight:600;
+}
+
+.info-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:18px;
+}
+
+.info-card{
+
+    background:rgba(255,255,255,0.05);
+
+    padding:18px;
+
+    border-radius:18px;
+
+    transition:.3s;
+}
+
+.info-card:hover{
+
+    transform:translateY(-4px);
+
+    background:rgba(255,255,255,0.08);
+}
+
+.info-card h4{
+
+    color:#94a3b8;
+
+    margin-bottom:8px;
+
+    font-size:13px;
+    font-weight:500;
+}
+
+.info-card p{
+
+    font-size:18px;
+    font-weight:600;
+}
+
+/* ========================= */
+/* QR SIDE */
+/* ========================= */
+
+.right-side{
+
+    display:flex;
+    flex-direction:column;
+
+    gap:20px;
+}
+
+.qr-box{
+
+    background:rgba(255,255,255,0.04);
+
+    border:1px solid rgba(255,255,255,0.06);
+
+    border-radius:24px;
+
+    padding:25px;
+
+    text-align:center;
+}
+
+.qr-box h3{
+
+    margin-bottom:18px;
+    font-size:24px;
+}
+
+.qr-box img{
+
+    width:220px;
+    height:220px;
+
+    border-radius:22px;
+
+    background:white;
+
+    padding:12px;
+
+    box-shadow:
+    0 15px 40px rgba(0,0,0,0.4);
+}
+
+/* ========================= */
+/* BUTTONS */
+/* ========================= */
+
+.buttons{
+
+    display:flex;
+    flex-direction:column;
+
+    gap:14px;
+}
+
+.btn{
+
+    width:100%;
+
+    padding:16px;
+
+    border:none;
+    border-radius:18px;
+
+    color:white;
+
+    font-size:16px;
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.35s;
+}
+
+.btn:hover{
+
+    transform:translateY(-4px);
+}
+
+.primary{
+
+    background:
+    linear-gradient(135deg,#22c55e,#15803d);
+
+    box-shadow:
+    0 12px 25px rgba(34,197,94,0.35);
+}
+
+.secondary{
+
+    background:
+    rgba(255,255,255,0.06);
+}
+
+.danger{
+
+    background:
+    linear-gradient(135deg,#ef4444,#b91c1c);
+}
+
+/* ========================= */
+/* FOOTER */
+/* ========================= */
+
+.footer{
+
+    margin-top:10px;
+
+    text-align:center;
+}
+
+.footer a{
+
+    color:#38bdf8;
+
+    text-decoration:none;
+
+    font-size:15px;
+}
+
+/* ========================= */
+/* ANIMATION */
+/* ========================= */
+
+@keyframes fadeUp{
+
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* ========================= */
+/* MOBILE */
+/* ========================= */
+
+@media(max-width:850px){
+
+    .content{
+
+        grid-template-columns:1fr;
+    }
+
+    .success h1{
+
+        font-size:32px;
+    }
+}
+
+@media(max-width:550px){
+
+    .info-grid{
+
+        grid-template-columns:1fr;
+    }
+
+    .success h1{
+
+        font-size:26px;
+    }
+
+    .content{
+
+        padding:22px;
+    }
+
+    .ticket-box,
+    .qr-box{
+
+        padding:20px;
+    }
+
+    .top{
+
+        height:220px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- TOP -->
+    <div class="top">
+
+        <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?q=80&w=1600&auto=format&fit=crop">
+
+        <div class="overlay"></div>
+
+        <div class="success">
+
+            <h1>✅ Booking Confirmed</h1>
+
+            <p>Your premium movie ticket is ready 🎬</p>
+
+        </div>
+
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content">
+
+        <!-- LEFT -->
+        <div class="ticket-box">
+
+            <div class="ticket-title">
+
+                <h2>🎟 Ticket Details</h2>
+
+                <div class="status">
+                    SUCCESS
+                </div>
+
+            </div>
+
+            <div class="info-grid">
+
+                <div class="info-card">
+                    <h4>🎬 Movie</h4>
+                    <p id="movieText">Movie</p>
+                </div>
+
+                <div class="info-card">
+                    <h4>💺 Seats</h4>
+                    <p id="seatText">A1</p>
+                </div>
+
+                <div class="info-card">
+                    <h4>📅 Date</h4>
+                    <p id="dateText">17 May</p>
+                </div>
+
+                <div class="info-card">
+                    <h4>⏰ Time</h4>
+                    <p id="timeText">7:00 PM</p>
+                </div>
+
+                <div class="info-card">
+                    <h4>💰 Total</h4>
+                    <p>₹<span id="totalText">0</span></p>
+                </div>
+
+                <div class="info-card">
+                    <h4>🏢 Theatre</h4>
+                    <p>CinePlex Premium</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT -->
+        <div class="right-side">
+
+            <div class="qr-box">
+
+                <h3>🔳 Scan QR Ticket</h3>
+
+                <img id="qr">
+
+            </div>
+
+            <div class="buttons">
+
+                <button class="btn primary" onclick="downloadTicket()">
+                  🎟 Download Ticket
+                </button>
+
+                <button class="btn secondary"
+                onclick="verifyTicket()">
+
+                    ✔ Verify Ticket
+
+                </button>
+
+                <button class="btn secondary"
+                onclick="shareTicket()">
+
+                    📤 Share Ticket
+
+                </button>
+
+                <button class="btn secondary"
+                onclick="window.location.href='/my_booking'">
+
+                    📁 My Bookings
+
+                </button>
+
+                <form id="deleteForm"
+                method="POST"
+                onsubmit="return confirm('Cancel this booking?');">
+
+                    <button class="btn danger">
+
+                        ❌ Cancel Booking
+
+                    </button>
+
+                </form>
+
+            </div>
+
+            <div class="footer">
+
+                <a href="/movies">
+                    ⬅ Back to Movies
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+let movie,seats,date,time,total,qrData;
+
+window.onload=function(){
+
+    const params =
+    new URLSearchParams(window.location.search);
+
+    movie=params.get("movie");
+    seats=params.get("seats");
+    date=params.get("date");
+    time=params.get("time");
+    total=params.get("total");
+
+    const booking_id =
+    params.get("booking_id");
+
+    if(booking_id){
+
+        document.getElementById("deleteForm")
+        .action=`/delete_booking/${booking_id}`;
+
+    }else{
+
+        document.getElementById("deleteForm")
+        .style.display="none";
+    }
+
+    document.getElementById("movieText")
+    .innerText = movie;
+
+    document.getElementById("seatText")
+    .innerText = seats;
+
+    document.getElementById("dateText")
+    .innerText = date;
+
+    document.getElementById("timeText")
+    .innerText = time;
+
+    document.getElementById("totalText")
+    .innerText = total;
+
+    qrData =
+    `Movie:${movie},Seats:${seats},Date:${date},Time:${time}`;
+
+    document.getElementById("qr").src=
+
+    `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(qrData)}`;
+};
+
+function downloadTicket(){
+
+    window.location.href=
+
+    `/generate_ticket?movie=${movie}&seats=${seats}&date=${date}&time=${time}&total=${total}`;
+}
+
+function verifyTicket(){
+
+    window.location.href=
+
+    `/verify?data=${encodeURIComponent(qrData)}`;
+}
+
+function shareTicket(){
+
+    let text=
+    `🎬 ${movie}\nSeats: ${seats}\n📅 ${date}\n⏰ ${time}`;
+
+    if(navigator.share){
+
+        navigator.share({
+
+            title:"Movie Ticket",
+
+            text:text
+        });
+
+    }else{
+
+        alert(text);
+    }
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CineWorld | Select Mall</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:'Poppins',sans-serif;
+            min-height:100vh;
+            background:
+            radial-gradient(circle at top left,#2563eb 0%,transparent 25%),
+            radial-gradient(circle at bottom right,#06b6d4 0%,transparent 20%),
+            linear-gradient(135deg,#020617,#0f172a,#111827);
+            overflow-x:hidden;
+            color:white;
+            position:relative;
+        }
+
+        /* Animated Background */
+
+        .blur1{
+            position:absolute;
+            width:450px;
+            height:450px;
+            background:#3b82f630;
+            border-radius:50%;
+            top:-150px;
+            left:-100px;
+            filter:blur(120px);
+            animation:float1 8s infinite alternate;
+        }
+
+        .blur2{
+            position:absolute;
+            width:400px;
+            height:400px;
+            background:#06b6d430;
+            border-radius:50%;
+            bottom:-150px;
+            right:-100px;
+            filter:blur(120px);
+            animation:float2 10s infinite alternate;
+        }
+
+        @keyframes float1{
+            from{
+                transform:translateY(0px);
+            }
+            to{
+                transform:translateY(50px);
+            }
+        }
+
+        @keyframes float2{
+            from{
+                transform:translateY(0px);
+            }
+            to{
+                transform:translateY(-50px);
+            }
+        }
+
+        /* Navbar */
+
+        .navbar{
+            width:100%;
+            padding:22px 70px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            position:relative;
+            z-index:10;
+        }
+
+        .logo{
+            font-size:32px;
+            font-weight:800;
+        }
+
+        .logo span{
+            color:#38bdf8;
+        }
+
+        .logout-btn{
+            padding:12px 25px;
+            border:none;
+            border-radius:50px;
+            background:linear-gradient(45deg,#ef4444,#dc2626);
+            color:white;
+            font-weight:600;
+            cursor:pointer;
+            transition:0.3s;
+            text-decoration:none;
+        }
+
+        .logout-btn:hover{
+            transform:translateY(-3px);
+            box-shadow:0 0 25px rgba(239,68,68,0.5);
+        }
+
+        /* Main */
+
+        .main{
+            width:100%;
+            padding:20px 60px 60px;
+            position:relative;
+            z-index:10;
+        }
+
+        .heading{
+            text-align:center;
+            margin-bottom:60px;
+        }
+
+        .tag{
+            display:inline-block;
+            padding:10px 20px;
+            border-radius:30px;
+            background:rgba(56,189,248,0.15);
+            border:1px solid rgba(56,189,248,0.3);
+            color:#7dd3fc;
+            margin-bottom:20px;
+            font-size:14px;
+        }
+
+        .heading h1{
+            font-size:60px;
+            font-weight:800;
+            background:linear-gradient(to right,#38bdf8,#ffffff);
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+            margin-bottom:15px;
+        }
+
+        .heading p{
+            color:#cbd5e1;
+            font-size:18px;
+        }
+
+        /* Mall Grid */
+
+        .mall-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+            gap:35px;
+        }
+
+        .mall-card{
+            position:relative;
+            padding:35px;
+            border-radius:30px;
+            background:rgba(255,255,255,0.08);
+            border:1px solid rgba(255,255,255,0.12);
+            backdrop-filter:blur(18px);
+            overflow:hidden;
+            transition:0.4s;
+            cursor:pointer;
+        }
+
+        .mall-card:hover{
+            transform:translateY(-10px) scale(1.02);
+            border-color:#38bdf8;
+            box-shadow:0 0 40px rgba(56,189,248,0.35);
+        }
+
+        .mall-card::before{
+            content:"";
+            position:absolute;
+            width:220px;
+            height:220px;
+            background:#38bdf820;
+            border-radius:50%;
+            top:-100px;
+            right:-100px;
+        }
+
+        .mall-icon{
+            width:75px;
+            height:75px;
+            border-radius:20px;
+            background:linear-gradient(45deg,#0ea5e9,#2563eb);
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            font-size:30px;
+            margin-bottom:25px;
+            box-shadow:0 10px 30px rgba(37,99,235,0.4);
+        }
+
+        .mall-name{
+            font-size:30px;
+            font-weight:700;
+            margin-bottom:12px;
+        }
+
+        .mall-location{
+            color:#cbd5e1;
+            font-size:16px;
+            margin-bottom:30px;
+            display:flex;
+            align-items:center;
+            gap:10px;
+        }
+
+        .features{
+            display:flex;
+            flex-wrap:wrap;
+            gap:12px;
+            margin-bottom:30px;
+        }
+
+        .feature{
+            padding:8px 14px;
+            border-radius:30px;
+            background:rgba(255,255,255,0.08);
+            border:1px solid rgba(255,255,255,0.08);
+            font-size:13px;
+            color:#cbd5e1;
+        }
+
+        .mall-btn{
+            width:100%;
+            padding:16px;
+            border:none;
+            border-radius:18px;
+            background:linear-gradient(45deg,#0ea5e9,#2563eb);
+            color:white;
+            font-size:16px;
+            font-weight:700;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        .mall-btn:hover{
+            box-shadow:0 0 30px rgba(56,189,248,0.6);
+        }
+
+        @media(max-width:768px){
+
+            .navbar{
+                padding:20px;
+            }
+
+            .main{
+                padding:20px;
+            }
+
+            .heading h1{
+                font-size:40px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="blur1"></div>
+    <div class="blur2"></div>
+
+    <!-- Navbar -->
+
+    <div class="navbar">
+
+        <div class="logo">
+            Cine<span>World</span>
+        </div>
+
+        <a href="/logout" class="logout-btn">
+            Logout
+        </a>
+
+    </div>
+
+    <!-- Main -->
+
+    <div class="main">
+
+        <div class="heading">
+
+            <div class="tag">
+                🏬 Premium Cinema Experience
+            </div>
+
+            <h1>Select Your Mall</h1>
+
+            <p>
+                Discover luxury malls and premium theatres near you
+            </p>
+
+        </div>
+
+        <div class="mall-grid">
+
+            {% for mall in malls %}
+
+            <div class="mall-card">
+
+                <div class="mall-icon">
+                    <i class="fa-solid fa-building"></i>
+                </div>
+
+                <div class="mall-name">
+                    {{ mall["name"] }}
+                </div>
+
+                <div class="mall-location">
+                    <i class="fa-solid fa-location-dot"></i>
+                    Premium Cinema Destination
+                </div>
+
+                <div class="features">
+
+                    <div class="feature">
+                        Dolby Atmos
+                    </div>
+
+                    <div class="feature">
+                        IMAX
+                    </div>
+
+                    <div class="feature">
+                        Food Court
+                    </div>
+
+                    <div class="feature">
+                        Parking
+                    </div>
+
+                </div>
+
+                <button
+                    class="mall-btn"
+                    onclick="goToBranches('{{ mall['id'] }}')"
+                >
+                    Explore Theatres →
+                </button>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+    <!-- SCRIPT -->
+
+    <script>
+
+        function goToBranches(mallId){
+
+            window.location.href =
+            "/branches/" + mallId;
+
+        }
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Select City</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:'Poppins',sans-serif;
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            overflow:hidden;
+            background:
+            radial-gradient(circle at top left,#1d4ed8 0%,transparent 25%),
+            radial-gradient(circle at bottom right,#06b6d4 0%,transparent 25%),
+            linear-gradient(135deg,#020617,#0f172a,#111827);
+            color:white;
+        }
+
+        /* Background Glow */
+
+        body::before{
+            content:"";
+            position:absolute;
+            width:400px;
+            height:400px;
+            background:#38bdf830;
+            border-radius:50%;
+            top:-100px;
+            left:-100px;
+            filter:blur(120px);
+            animation:move1 8s infinite alternate;
+        }
+
+        body::after{
+            content:"";
+            position:absolute;
+            width:350px;
+            height:350px;
+            background:#2563eb30;
+            border-radius:50%;
+            bottom:-100px;
+            right:-100px;
+            filter:blur(120px);
+            animation:move2 10s infinite alternate;
+        }
+
+        @keyframes move1{
+            from{
+                transform:translateY(0px);
+            }
+            to{
+                transform:translateY(40px);
+            }
+        }
+
+        @keyframes move2{
+            from{
+                transform:translateY(0px);
+            }
+            to{
+                transform:translateY(-40px);
+            }
+        }
+
+        .container{
+            position:relative;
+            z-index:10;
+            width:90%;
+            max-width:500px;
+            padding:50px;
+            border-radius:30px;
+            background:rgba(255,255,255,0.08);
+            border:1px solid rgba(255,255,255,0.15);
+            backdrop-filter:blur(18px);
+            text-align:center;
+            box-shadow:0 10px 40px rgba(0,0,0,0.4);
+        }
+
+        .logo{
+            font-size:32px;
+            font-weight:700;
+            margin-bottom:20px;
+        }
+
+        .logo span{
+            color:#38bdf8;
+        }
+
+        h1{
+            font-size:42px;
+            margin-bottom:15px;
+            background:linear-gradient(to right,#38bdf8,#ffffff);
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+        }
+
+        p{
+            color:#cbd5e1;
+            margin-bottom:35px;
+            font-size:16px;
+        }
+
+        form{
+            display:flex;
+            flex-direction:column;
+            gap:25px;
+        }
+
+        .city-dropdown{
+            width:100%;
+            padding:18px 20px;
+            border:none;
+            outline:none;
+            border-radius:18px;
+            background:rgba(255,255,255,0.1);
+            backdrop-filter:blur(15px);
+            color:white;
+            font-size:17px;
+            border:1px solid rgba(255,255,255,0.2);
+            transition:0.3s;
+            cursor:pointer;
+        }
+
+        .city-dropdown:hover{
+            border-color:#38bdf8;
+            box-shadow:0 0 20px rgba(56,189,248,0.4);
+        }
+
+        .city-dropdown option{
+            background:#0f172a;
+            color:white;
+        }
+
+        .btn{
+            padding:16px;
+            border:none;
+            border-radius:18px;
+            background:linear-gradient(45deg,#0ea5e9,#2563eb);
+            color:white;
+            font-size:18px;
+            font-weight:600;
+            cursor:pointer;
+            transition:0.3s;
+            box-shadow:0 5px 20px rgba(37,99,235,0.4);
+        }
+
+        .btn:hover{
+            transform:translateY(-4px);
+            box-shadow:0 0 25px rgba(56,189,248,0.7);
+        }
+
+        .footer-text{
+            margin-top:25px;
+            color:#94a3b8;
+            font-size:14px;
+        }
+
+        @media(max-width:600px){
+
+            .container{
+                padding:35px 25px;
+            }
+
+            h1{
+                font-size:32px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="logo">
+            Cine<span>World</span>
+        </div>
+
+        <h1>Select Your City 🌍</h1>
+
+        <p>
+            Find the best malls and movie experiences near you
+        </p>
+
+        <form id="cityForm">
+
+            <select
+                name="city"
+                class="city-dropdown"
+                id="citySelect"
+                required
+            >
+
+                <option value="">
+                    -- Choose Your City --
+                </option>
+
+                {% for city in cities %}
+
+                <option value="{{ city['city'] }}">
+                    {{ city["city"] }}
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+            <button type="submit" class="btn">
+                Explore Malls →
+            </button>
+
+        </form>
+
+        <div class="footer-text">
+            Premium Movie Booking Experience
+        </div>
+
+    </div>
+
+    <script>
+
+        document
+        .getElementById("cityForm")
+        .addEventListener("submit", function(e){
+
+            e.preventDefault();
+
+            let city =
+            document.getElementById("citySelect").value;
+
+            window.location.href =
+            "/malls/" + city;
+
+        });
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CinePlex</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:
+    linear-gradient(rgba(0,0,0,.82), rgba(0,0,0,.95)),
+    url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=2070')
+    no-repeat center center/cover;
+
+    min-height:100vh;
+    font-family:'Segoe UI',sans-serif;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar{
+    width:100%;
+    padding:18px 50px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    backdrop-filter:blur(12px);
+    background:rgba(0,0,0,.45);
+    position:sticky;
+    top:0;
+    z-index:1000;
+    border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.logo{
+    font-size:34px;
+    font-weight:800;
+    color:#ef4444;
+    letter-spacing:1px;
+}
+
+.nav-right{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.search-box{
+    padding:12px 18px;
+    width:280px;
+    border:none;
+    border-radius:30px;
+    background:rgba(255,255,255,.1);
+    color:white;
+    outline:none;
+    font-size:15px;
+    transition:.3s;
+    backdrop-filter:blur(10px);
+}
+
+.search-box::placeholder{
+    color:#d1d5db;
+}
+
+.search-box:focus{
+    box-shadow:0 0 15px #ef4444;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    padding:70px 20px 30px;
+    text-align:center;
+}
+
+.hero h1{
+    font-size:58px;
+    font-weight:800;
+    margin-bottom:15px;
+    text-shadow:0 5px 15px rgba(0,0,0,.6);
+}
+
+.hero p{
+    color:#d1d5db;
+    font-size:18px;
+}
+
+/* ================= CATEGORY ================= */
+
+.categories{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:15px;
+    margin:30px 20px;
+}
+
+.categories button{
+    padding:12px 24px;
+    border:none;
+    border-radius:30px;
+    background:rgba(255,255,255,.08);
+    color:white;
+    cursor:pointer;
+    transition:.3s;
+    font-weight:600;
+    backdrop-filter:blur(8px);
+    border:1px solid rgba(255,255,255,.08);
+}
+
+.categories button:hover{
+    background:#ef4444;
+    transform:translateY(-3px);
+}
+
+/* ================= TIME SLOT ================= */
+
+#timeSlots{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:15px;
+    margin:30px 20px;
+}
+
+.slot{
+    padding:12px 22px;
+    border-radius:30px;
+    background:rgba(255,255,255,.08);
+    cursor:pointer;
+    transition:.3s;
+    backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,.08);
+}
+
+.slot:hover{
+    background:#22c55e;
+    transform:scale(1.08);
+}
+
+.slot.active{
+    background:#22c55e;
+    box-shadow:0 0 20px rgba(34,197,94,.6);
+}
+
+/* ================= MOVIES ================= */
+
+.container{
+    width:95%;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:35px;
+    padding:40px 0 70px;
+}
+
+/* ================= CARD ================= */
+
+.card{
+    position:relative;
+    border-radius:22px;
+    overflow:hidden;
+    background:rgba(255,255,255,.05);
+    backdrop-filter:blur(12px);
+    transition:.5s;
+    box-shadow:0 15px 35px rgba(0,0,0,.5);
+}
+
+.card:hover{
+    transform:translateY(-12px) scale(1.03);
+    box-shadow:0 25px 50px rgba(0,0,0,.8);
+}
+
+/* IMAGE */
+
+.card img{
+    width:100%;
+    height:380px;
+    object-fit:cover;
+    transition:.5s;
+}
+
+.card:hover img{
+    transform:scale(1.1);
+}
+
+/* OVERLAY */
+
+.overlay{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(
+        transparent,
+        rgba(0,0,0,.98)
+    );
+}
+
+/* WISHLIST */
+
+.wishlist{
+    position:absolute;
+    top:15px;
+    right:15px;
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    background:rgba(0,0,0,.55);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    cursor:pointer;
+    font-size:22px;
+    z-index:5;
+    transition:.3s;
+    backdrop-filter:blur(8px);
+}
+
+.wishlist:hover{
+    transform:scale(1.15);
+}
+
+.wishlist.active{
+    color:#ef4444;
+}
+
+/* CONTENT */
+
+.card-content{
+    position:absolute;
+    bottom:0;
+    width:100%;
+    padding:22px;
+    z-index:2;
+}
+
+.movie-title{
+    font-size:24px;
+    font-weight:700;
+    margin-bottom:10px;
+}
+
+.movie-info{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:10px;
+    font-size:14px;
+    color:#d1d5db;
+}
+
+/* RATING */
+
+.rating{
+    color:#facc15;
+    margin-bottom:16px;
+    font-weight:bold;
+}
+
+/* BUTTON */
+
+.select-btn{
+    width:100%;
+    padding:13px;
+    border:none;
+    border-radius:12px;
+
+    background:linear-gradient(
+        135deg,
+        #ef4444,
+        #b91c1c
+    );
+
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.4s;
+    font-size:15px;
+}
+
+.select-btn:hover{
+    transform:scale(1.04);
+    box-shadow:0 0 18px rgba(239,68,68,.7);
+}
+
+/* FOOTER */
+
+.footer{
+    text-align:center;
+    padding:25px;
+    color:#9ca3af;
+    background:rgba(0,0,0,.45);
+    margin-top:40px;
+    border-top:1px solid rgba(255,255,255,.08);
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+    .hero h1{
+        font-size:38px;
+    }
+
+    .navbar{
+        flex-direction:column;
+        gap:15px;
+        padding:18px 20px;
+    }
+
+    .search-box{
+        width:100%;
+    }
+
+    .container{
+        grid-template-columns:1fr;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+
+    <div class="logo">
+        🎬 CinePlex
+    </div>
+
+    <div class="nav-right">
+
+        <input
+        type="text"
+        id="searchBox"
+        class="search-box"
+        placeholder="Search Movies...">
+
+    </div>
+
+</div>
+
+<!-- HERO -->
+
+<div class="hero">
+
+    <h1>
+        Experience Movies Like Never Before
+    </h1>
+
+    <p>
+        Book tickets for the latest blockbusters instantly
+    </p>
+
+</div>
+
+<!-- CATEGORY -->
+
+<div class="categories">
+
+    <button onclick="filterMovies('all')">
+        All
+    </button>
+
+    <button onclick="filterMovies('action')">
+        Action
+    </button>
+
+    <button onclick="filterMovies('drama')">
+        Drama
+    </button>
+
+    <button onclick="filterMovies('crime')">
+        Crime
+    </button>
+
+    <button onclick="filterMovies('thriller')">
+        Thriller
+    </button>
+
+</div>
+
+<!-- TIME SLOT -->
+
+<div id="timeSlots">
+
+    <div class="slot time-slot {% if selected_time=='10:00 AM' %}active{% endif %}">
+        10:00 AM
+    </div>
+
+    <div class="slot time-slot {% if selected_time=='1:00 PM' %}active{% endif %}">
+        1:00 PM
+    </div>
+
+    <div class="slot time-slot {% if selected_time=='4:00 PM' %}active{% endif %}">
+        4:00 PM
+    </div>
+
+    <div class="slot time-slot {% if selected_time=='7:00 PM' %}active{% endif %}">
+        7:00 PM
+    </div>
+
+    <div class="slot time-slot {% if selected_time=='10:00 PM' %}active{% endif %}">
+        10:00 PM
+    </div>
+
+</div>
+
+<!-- MOVIES -->
+
+<div class="container">
+
+{% for m in movies %}
+
+<div class="card" data-category="{{ m.genre|lower }}">
+
+    <!-- WISHLIST -->
+
+    <div
+    class="wishlist"
+    onclick="toggleWish(this, {{ m.id }})">
+
+        ♡
+
+    </div>
+
+    <!-- IMAGE -->
+
+    <img src="{{ m.img }}" alt="{{ m.title }}">
+
+    <div class="overlay"></div>
+
+    <!-- CONTENT -->
+
+    <div class="card-content">
+
+        <div class="movie-title">
+
+            {{ m.title }}
+
+        </div>
+
+        <div class="movie-info">
+
+            <span>
+                ⏱ {{ m.duration }}
+            </span>
+
+            <span>
+                🎟 {{ m.certificate }}
+            </span>
+
+        </div>
+
+        <div class="rating">
+
+            ⭐ {{ m.rating }}/10
+
+        </div>
+
+        <button
+        class="select-btn"
+        onclick="selectMovie({{ m.id }})">
+
+            Book Now
+
+        </button>
+
+    </div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+<!-- FOOTER -->
+
+<div class="footer">
+
+    © 2026 CinePlex • Designed By Krati Sanger
+
+</div>
+
+<script>
+
+// ================= SEARCH =================
+
+document.getElementById("searchBox")
+.addEventListener("keyup", function(){
+
+    let value =
+    this.value.toLowerCase();
+
+    document.querySelectorAll(".card")
+    .forEach(card=>{
+
+        let text =
+        card.innerText.toLowerCase();
+
+        card.style.display =
+        text.includes(value)
+        ? "block"
+        : "none";
+
+    });
+
+});
+
+
+// ================= FILTER =================
+
+function filterMovies(category){
+
+    document.querySelectorAll(".card")
+    .forEach(card=>{
+
+        let cat =
+        card.dataset.category;
+
+        if(
+            category==="all" ||
+            cat.includes(category)
+        ){
+
+            card.style.display="block";
+
+        }
+
+        else{
+
+            card.style.display="none";
+
+        }
+
+    });
+
+}
+
+
+// ================= TIME SLOT =================
+
+let selectedTime =
+"{{ selected_time }}";
+
+document.querySelectorAll(".time-slot")
+.forEach(slot=>{
+
+    slot.onclick = ()=>{
+
+        document.querySelectorAll(".time-slot")
+        .forEach(s=>s.classList.remove("active"));
+
+        slot.classList.add("active");
+
+        selectedTime =
+        slot.innerText.trim();
+
+        window.location.href =
+        `/movies/{{ session['mall_id'] }}?date={{ selected_date }}&time=${encodeURIComponent(selectedTime)}`;
+
+    };
+
+});
+
+
+// ================= WISHLIST =================
+
+function toggleWish(el,id){
+
+    el.classList.toggle("active");
+
+    if(el.classList.contains("active")){
+
+        el.innerHTML = "❤";
+
+    }
+
+    else{
+
+        el.innerHTML = "♡";
+
+    }
+
+    let wishlist =
+    JSON.parse(
+        localStorage.getItem("wishlist")
+        || "[]"
+    );
+
+    if(wishlist.includes(id)){
+
+        wishlist =
+        wishlist.filter(i=>i!==id);
+
+    }
+
+    else{
+
+        wishlist.push(id);
+
+    }
+
+    localStorage.setItem(
+        "wishlist",
+        JSON.stringify(wishlist)
+    );
+
+}
+
+
+// ================= SELECT MOVIE =================
+
+function selectMovie(movieId){
+
+    const theatre =
+    encodeURIComponent(
+        "{{ theatre }}"
+    );
+
+    const branch =
+    encodeURIComponent(
+        "{{ branch }}"
+    );
+
+    const date =
+    encodeURIComponent(
+        "{{ selected_date }}"
+    );
+
+    const time =
+    encodeURIComponent(
+        selectedTime
+    );
+
+    window.location.href =
+    `/seats/${movieId}?theatre=${theatre}&branch=${branch}&date=${date}&time=${time}`;
+
+}
+
+
+// ================= LOAD WISHLIST =================
+
+window.onload = ()=>{
+
+    let wishlist =
+    JSON.parse(
+        localStorage.getItem("wishlist")
+        || "[]"
+    );
+
+    document.querySelectorAll(".wishlist")
+    .forEach((el)=>{
+
+        let movieId =
+        parseInt(
+            el.getAttribute("onclick")
+            .match(/\d+/)[0]
+        );
+
+        if(wishlist.includes(movieId)){
+
+            el.classList.add("active");
+
+            el.innerHTML = "❤";
+
+        }
+
+    });
+
+};
+
+</script>
+
+</body>
+</html>
