@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CinePlex Admin Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+
+    display:flex;
+    min-height:100vh;
+    overflow:hidden;
+
+    background:
+    linear-gradient(rgba(0,0,0,.82),rgba(0,0,0,.92)),
+    url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=1974&auto=format&fit=crop')
+    no-repeat center center/cover;
+
+    color:white;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+
+    width:280px;
+    height:100vh;
+
+    background:rgba(15,23,42,.95);
+
+    border-right:
+    1px solid rgba(255,255,255,.08);
+
+    backdrop-filter:blur(18px);
+
+    padding:30px 20px;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+
+    box-shadow:
+    10px 0 30px rgba(0,0,0,.4);
+}
+
+/* LOGO */
+
+.logo{
+
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.logo h1{
+
+    font-size:38px;
+    font-weight:800;
+    letter-spacing:2px;
+}
+
+.logo span{
+    color:#ef4444;
+}
+
+.logo p{
+
+    color:#94a3b8;
+    margin-top:6px;
+    font-size:14px;
+}
+
+/* MENU */
+
+.menu{
+
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+}
+
+.menu a{
+
+    text-decoration:none;
+}
+
+/* MENU ITEM */
+
+.menu-item{
+
+    display:flex;
+    align-items:center;
+    gap:15px;
+
+    padding:18px 20px;
+
+    border-radius:18px;
+
+    background:rgba(255,255,255,.04);
+
+    color:white;
+
+    transition:.35s;
+
+    cursor:pointer;
+}
+
+.menu-item:hover{
+
+    background:
+    linear-gradient(
+    135deg,
+    #ef4444,
+    #dc2626
+    );
+
+    transform:
+    translateX(8px);
+
+    box-shadow:
+    0 10px 25px rgba(239,68,68,.35);
+}
+
+.menu-item i{
+
+    font-size:22px;
+}
+
+.menu-item span{
+
+    font-size:16px;
+    font-weight:600;
+}
+
+/* LOGOUT */
+
+.logout{
+
+    margin-top:30px;
+}
+
+.logout .menu-item{
+
+    background:
+    linear-gradient(
+    135deg,
+    #dc2626,
+    #991b1b
+    );
+}
+
+/* MAIN CONTENT */
+
+.main{
+
+    flex:1;
+
+    padding:40px;
+
+    overflow-y:auto;
+}
+
+/* TOP BAR */
+
+.topbar{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    margin-bottom:40px;
+}
+
+/* TITLE */
+
+.title h2{
+
+    font-size:42px;
+    font-weight:800;
+}
+
+.title p{
+
+    color:#cbd5e1;
+    margin-top:8px;
+}
+
+/* PROFILE */
+
+.profile{
+
+    display:flex;
+    align-items:center;
+    gap:15px;
+
+    background:rgba(255,255,255,.06);
+
+    padding:12px 18px;
+
+    border-radius:18px;
+
+    backdrop-filter:blur(12px);
+}
+
+.profile img{
+
+    width:50px;
+    height:50px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+}
+
+.profile h4{
+
+    font-size:16px;
+}
+
+.profile p{
+
+    color:#94a3b8;
+    font-size:13px;
+}
+
+/* STATS */
+
+.stats{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(250px,1fr));
+
+    gap:25px;
+
+    margin-bottom:40px;
+}
+
+/* CARD */
+
+.card{
+
+    background:rgba(255,255,255,.06);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    backdrop-filter:blur(16px);
+
+    border-radius:28px;
+
+    padding:30px;
+
+    transition:.35s;
+
+    box-shadow:
+    0 15px 35px rgba(0,0,0,.35);
+}
+
+.card:hover{
+
+    transform:
+    translateY(-8px)
+    scale(1.02);
+
+    background:rgba(255,255,255,.1);
+}
+
+.card h3{
+
+    color:#cbd5e1;
+    margin-bottom:12px;
+    font-size:17px;
+}
+
+.card p{
+
+    font-size:42px;
+    font-weight:800;
+}
+
+/* COLORS */
+
+.red{
+    color:#ef4444;
+}
+
+.green{
+    color:#22c55e;
+}
+
+.blue{
+    color:#3b82f6;
+}
+
+.yellow{
+    color:#facc15;
+}
+
+/* QUICK SECTION */
+
+.quick{
+
+    margin-top:20px;
+}
+
+.quick h2{
+
+    margin-bottom:25px;
+    font-size:28px;
+}
+
+/* QUICK GRID */
+
+.quick-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(260px,1fr));
+
+    gap:25px;
+}
+
+/* QUICK CARD */
+
+.quick-card{
+
+    background:rgba(255,255,255,.06);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    backdrop-filter:blur(16px);
+
+    border-radius:28px;
+
+    padding:35px;
+
+    text-align:center;
+
+    transition:.35s;
+}
+
+.quick-card:hover{
+
+    transform:
+    translateY(-8px);
+
+    background:rgba(255,255,255,.1);
+}
+
+.quick-card h3{
+
+    margin-top:18px;
+    font-size:24px;
+}
+
+.quick-card p{
+
+    margin-top:10px;
+    color:#cbd5e1;
+    line-height:1.6;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:950px){
+
+    .sidebar{
+
+        width:90px;
+        padding:25px 10px;
+    }
+
+    .logo h1,
+    .logo p,
+    .menu-item span{
+
+        display:none;
+    }
+
+    .menu-item{
+
+        justify-content:center;
+    }
+}
+
+@media(max-width:700px){
+
+    body{
+        flex-direction:column;
+    }
+
+    .sidebar{
+
+        width:100%;
+        height:auto;
+
+        flex-direction:row;
+        overflow-x:auto;
+    }
+
+    .menu{
+
+        flex-direction:row;
+    }
+
+    .logout{
+        display:none;
+    }
+
+    .main{
+        padding:20px;
+    }
+
+    .topbar{
+
+        flex-direction:column;
+        gap:20px;
+        align-items:flex-start;
+    }
+
+    .title h2{
+
+        font-size:32px;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+    <div>
+
+        <!-- LOGO -->
+
+        <div class="logo">
+
+            <h1>
+                CINE<span>PLEX</span>
+            </h1>
+
+            <p>
+                Admin Panel
+            </p>
+
+        </div>
+
+        <!-- MENU -->
+
+        <div class="menu">
+
+            <a href="/admin">
+
+                <div class="menu-item">
+                    <i>🏠</i>
+                    <span>Dashboard</span>
+                </div>
+
+            </a>
+
+            <a href="/manage_movies">
+
+                <div class="menu-item">
+                    <i>🎬</i>
+                    <span>Movies</span>
+                </div>
+
+            </a>
+
+            <a href="/manage_bookings">
+
+                <div class="menu-item">
+                    <i>🎟️</i>
+                    <span>Bookings</span>
+                </div>
+
+            </a>
+
+            <a href="/manage_users">
+
+                <div class="menu-item">
+                    <i>👥</i>
+                    <span>Users</span>
+                </div>
+
+            </a>
+
+            <a href="/revenue">
+
+                <div class="menu-item">
+                    <i>📊</i>
+                    <span>Revenue</span>
+                </div>
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- LOGOUT -->
+
+    <div class="logout">
+
+        <a href="/logout">
+
+            <div class="menu-item">
+                <i>🚪</i>
+                <span>Logout</span>
+            </div>
+
+        </a>
+
+    </div>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="main">
+
+    <!-- TOPBAR -->
+
+    <div class="topbar">
+
+        <div class="title">
+
+            <h2>
+                🎬 Dashboard Overview
+            </h2>
+
+            <p>
+                Welcome back admin, manage your cinema system efficiently.
+            </p>
+
+        </div>
+
+        <!-- PROFILE -->
+
+        <div class="profile">
+
+            <img src="https://i.pravatar.cc/100" alt="admin">
+
+            <div>
+
+                <h4>Admin</h4>
+
+                <p>Super Administrator</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- STATS -->
+
+    <div class="stats">
+
+        <div class="card">
+
+            <h3>Total Movies</h3>
+
+            <p class="red">128</p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Total Bookings</h3>
+
+            <p class="green">8,420</p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Total Users</h3>
+
+            <p class="blue">5,320</p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Total Revenue</h3>
+
+            <p class="yellow">₹4.5L</p>
+
+        </div>
+
+    </div>
+
+    <!-- QUICK ACCESS -->
+
+    <div class="quick">
+
+        <h2>
+            ⚡ Quick Access
+        </h2>
+
+        <div class="quick-grid">
+
+            <div class="quick-card">
+
+                <div style="font-size:60px;">
+                    🎥
+                </div>
+
+                <h3>Manage Movies</h3>
+
+                <p>
+                    Add, edit and remove all movies available on CinePlex.
+                </p>
+
+            </div>
+
+            <div class="quick-card">
+
+                <div style="font-size:60px;">
+                    👥
+                </div>
+
+                <h3>Manage Users</h3>
+
+                <p>
+                    Monitor registered users and manage accounts.
+                </p>
+
+            </div>
+
+            <div class="quick-card">
+
+                <div style="font-size:60px;">
+                    📈
+                </div>
+
+                <h3>Analytics</h3>
+
+                <p>
+                    Track revenue, growth and booking statistics.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

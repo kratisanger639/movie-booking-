@@ -8,7 +8,7 @@ import sqlite3
 import json
 
 app = Flask(__name__)
-app.secret_key = "secret123"
+app.secret_key = "cinema_secret"
 
 
 # ================= DATABASE =================
@@ -110,7 +110,7 @@ def init_db():
         time TEXT
     )
     """)
-
+  
     # =========================================================
     # INSERT MOVIES
     # =========================================================
@@ -119,7 +119,6 @@ def init_db():
 
     if cur.fetchone()[0] == 0:
         movies_data = [
-
     # ================= ACTION =================
     ("Avengers Endgame","Action/Sci-Fi","3h 1m",9.2,"UA","https://m.media-amazon.com/images/I/81ExhpBEbHL.jpg"),
     ("Jawan","Action/Thriller","2h 49m",8.5,"UA","https://upload.wikimedia.org/wikipedia/en/3/39/Jawan_film_poster.jpg"),
@@ -334,7 +333,120 @@ def init_db():
     conn.close()
 
 
-    # =========================================================
+
+# =========================================================
+# REGISTER
+# =========================================================
+
+@app.route("/register", methods=["POST"])
+def register():
+
+    name = request.form["name"]
+    email = request.form["email"]
+    password = request.form["password"]
+
+    conn = get_db()
+
+    conn.execute("""
+        INSERT INTO users(name, email, password)
+        VALUES (?, ?, ?)
+    """, (name, email, password))
+
+    conn.commit()
+    conn.close()
+
+    flash("Registration Successful! Please Login.")
+
+    return redirect("/")
+
+# =========================================================
+# USER LOGIN
+# =========================================================
+
+@app.route("/", methods=["GET", "POST"])
+def login():
+
+    if request.method == "POST":
+
+        email = request.form.get("email")
+        password = request.form.get("password")
+
+        conn = get_db()
+
+        user = conn.execute("""
+            SELECT *
+            FROM users
+            WHERE email=? AND password=?
+        """, (email, password)).fetchone()
+
+        conn.close()
+
+        if user:
+
+            session["user"] = {
+                "id": user["id"],
+                "name": user["name"],
+                "email": user["email"]
+            }
+
+            return redirect("/locations")
+
+        else:
+
+            flash("Invalid Email or Password")
+
+            return redirect("/")
+
+    return render_template("login.html")
+
+
+# =========================================================
+# ADMIN LOGIN
+# =========================================================
+
+@app.route("/admin_login", methods=["GET", "POST"])
+def admin_login():
+
+    if request.method == "POST":
+
+        username = request.form["username"]
+        password = request.form["password"]
+
+        if username == "admin" and password == "1234":
+
+            session["admin"] = username
+
+            return redirect("/admin")
+
+    return render_template("admin_login.html")
+
+
+# =========================================================
+# ADMIN DASHBOARD
+# =========================================================
+
+@app.route("/admin")
+def admin():
+
+    if "admin" not in session:
+
+        return redirect("/admin_login")
+
+    return render_template("admin_dashboard.html")
+
+
+# =========================================================
+# LOGOUT
+# =========================================================
+
+@app.route("/logout")
+def logout():
+
+    session.clear()
+
+    return redirect("/admin_login")
+       
+# =========================================================
 # SELECT SHOW
 # =========================================================
 
@@ -371,76 +483,6 @@ def select_show(mall_id):
         theatre=theatre,
         branch=branch
     )
-
-
-# =========================================================
-# REGISTER
-# =========================================================
-
-@app.route("/register", methods=["POST"])
-def register():
-
-    name = request.form["name"]
-    email = request.form["email"]
-    password = request.form["password"]
-
-    conn = get_db()
-
-    conn.execute("""
-        INSERT INTO users(name,email,password)
-        VALUES(?,?,?)
-    """, (name, email, password))
-
-    conn.commit()
-    conn.close()
-
-    flash("Registration Successful")
-
-    return redirect("/")
-
-
-# =========================================================
-# LOGIN
-# =========================================================
-
-@app.route("/", methods=["GET", "POST"])
-def login():
-
-    if request.method == "POST":
-
-        email = request.form.get("email")
-        password = request.form.get("password")
-
-        conn = get_db()
-
-        user = conn.execute("""
-            SELECT *
-            FROM users
-            WHERE email=? AND password=?
-        """, (email, password)).fetchone()
-
-        conn.close()
-
-        if user:
-            session["user"] = dict(user)
-            return redirect(url_for("locations"))
-
-        flash("Invalid Login")
-
-    return render_template("login.html")
-
-
-# =========================================================
-# LOGOUT
-# =========================================================
-
-@app.route("/logout")
-def logout():
-
-    session.clear()
-
-    return redirect("/")
-
 
 # =========================================================
 # LOCATIONS
@@ -510,6 +552,93 @@ def branches(mall_id):
         mall_id=mall_id
     )
 
+
+
+# =========================================================
+# MANAGE MOVIES
+# =========================================================
+
+@app.route('/manage_movies')
+def manage_movies():
+
+    conn = sqlite3.connect('cinema.db')
+    conn.row_factory = sqlite3.Row
+
+    cursor = conn.cursor()
+
+    movies = cursor.execute("""
+        SELECT *
+        FROM movies
+    """).fetchall()
+
+    conn.close()
+
+    return render_template(
+        'manage_movies.html',
+        movies=movies
+    )
+
+# =========================================================
+# ADD MOVIE
+# =========================================================
+
+@app.route('/add_movie', methods=['POST'])
+def add_movie():
+
+    title = request.form['movie_name']
+    genre = request.form['genre']
+    duration = request.form['duration']
+    img = request.form['poster']
+
+    conn = sqlite3.connect('cinema.db')
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        INSERT INTO movies(
+            title,
+            genre,
+            duration,
+            rating,
+            certificate,
+            img
+        )
+        VALUES(?,?,?,?,?,?)
+    """, (
+        title,
+        genre,
+        duration,
+        8.5,
+        "UA",
+        img
+    ))
+
+    conn.commit()
+    conn.close()
+
+    return redirect('/manage_movies')
+
+
+# =========================================================
+# DELETE MOVIE
+# =========================================================
+
+@app.route('/delete_movie/<int:id>')
+def delete_movie(id):
+
+    conn = sqlite3.connect('cinema.db')
+    cursor = conn.cursor()
+
+    cursor.execute(
+        "DELETE FROM movies WHERE id=?",
+        (id,)
+    )
+
+    conn.commit()
+    conn.close()
+
+    return redirect('/manage_movies')
+
+
 # =========================================================
 # MOVIES
 # =========================================================
@@ -519,8 +648,8 @@ import random
 @app.route("/movies/<int:mall_id>")
 def movies(mall_id):
 
-    selected_date = request.args.get("date")
-    selected_time = request.args.get("time")
+    selected_date = session.get("date")
+    selected_time = session.get("time")
 
     conn = get_db()
 
@@ -532,7 +661,7 @@ def movies(mall_id):
     movies = list(movies)
 
     # =========================
-    # 🎬 GENRE INTELLIGENCE LOGIC
+    # GENRE FILTER
     # =========================
 
     if selected_time:
@@ -542,27 +671,32 @@ def movies(mall_id):
         if "AM" in time:
             allowed_genres = ["Drama", "Crime"]
 
-        elif "PM" in time:
+        else:
             allowed_genres = ["Action", "Thriller"]
 
-        else:
-            allowed_genres = ["Action", "Crime", "Thriller"]
-
         filtered = [
+
             m for m in movies
-            if any(g.lower() in m["genre"].lower() for g in allowed_genres)
+
+            if "genre" in m.keys()
+
+            and any(
+                g.lower() in m["genre"].lower()
+                for g in allowed_genres
+            )
         ]
 
-        # fallback
         if filtered:
             movies = filtered
 
     # =========================
-    # 🎲 DATE-BASED CONSISTENCY
+    # RANDOM MOVIES
     # =========================
 
     if selected_date:
+
         seed = sum(ord(c) for c in selected_date)
+
         random.seed(seed)
 
     random.shuffle(movies)
@@ -574,7 +708,6 @@ def movies(mall_id):
         movies=movies,
         mall_id=mall_id,
         theatre=session.get("theatre"),
-        branch=session.get("branch"),
         selected_date=selected_date,
         selected_time=selected_time
     )
@@ -625,7 +758,9 @@ def lock_seat():
     """, (movie_id, seat, time)).fetchone()
 
     if existing:
+
         conn.close()
+
         return {"status": "failed"}
 
     conn.execute("""
@@ -642,18 +777,23 @@ def lock_seat():
 
     return {"status": "success"}
 
+
 # =========================================================
-# PAYMENT PAGE
+# PAYMENT
 # =========================================================
+
 @app.route("/payment", methods=["GET", "POST"])
 def payment():
 
     if "user" not in session:
         return redirect("/")
 
-    return render_template("payment.html")
+    mall_id = request.args.get("mall_id", 1)
 
-
+    return render_template(
+        "payment.html",
+        mall_id=mall_id
+    )
 
 # =========================================================
 # SAVE BOOKING
@@ -666,6 +806,11 @@ def save_booking():
         return {"status": "error"}
 
     data = request.get_json()
+
+    movie_id = data.get("movie_id")
+    seats = ",".join(data.get("seats", []))
+    showtime = data.get("showtime", "")
+    payment_method = data.get("payment_method", "UPI")
 
     conn = get_db()
 
@@ -680,17 +825,16 @@ def save_booking():
         VALUES(?,?,?,?,?)
     """, (
         session["user"]["id"],
-        data["movie_id"],
-        data["time"],
-        data["seats"],
-        data["payment_method"]
+        movie_id,
+        showtime,
+        seats,
+        payment_method
     ))
 
     conn.commit()
     conn.close()
 
     return {"status": "success"}
-
 
 # =========================================================
 # CONFIRMATION
@@ -741,8 +885,42 @@ def my_booking():
     )
 
 # =========================================================
-# GENERATE TICKET
+# MANAGE BOOKINGS
 # =========================================================
+
+@app.route("/manage_bookings")
+def manage_bookings():
+
+    conn = sqlite3.connect("cinema.db")
+    conn.row_factory = sqlite3.Row
+
+    cursor = conn.cursor()
+
+    bookings = cursor.execute("""
+
+        SELECT
+        bookings.id,
+        movies.title,
+        bookings.seats,
+        bookings.showtime,
+        bookings.payment_method,
+        bookings.booking_time
+
+        FROM bookings
+
+        JOIN movies
+        ON bookings.movie_id = movies.id
+
+        ORDER BY bookings.id DESC
+
+    """).fetchall()
+
+    conn.close()
+
+    return render_template(
+        "manage_bookings.html",
+        bookings=bookings
+    )
 
 # =========================================================
 # GENERATE PDF TICKET
@@ -848,10 +1026,174 @@ def delete_booking(id):
 
     return redirect("/my_booking")
 
+
+# =========================================================
+# MANAGE USERS
+# =========================================================
+
+@app.route("/manage_users")
+def manage_users():
+
+    conn = sqlite3.connect("cinema.db")
+    conn.row_factory = sqlite3.Row
+
+    cursor = conn.cursor()
+
+    users = cursor.execute("""
+        SELECT *
+        FROM users
+        ORDER BY id DESC
+    """).fetchall()
+
+    conn.close()
+
+    return render_template(
+        "manage_users.html",
+        users=users
+    )
+
+
+@app.route("/fix-db")
+def fix_db():
+
+    conn = get_db()
+
+    try:
+        conn.execute("""
+            ALTER TABLE bookings
+            ADD COLUMN amount INTEGER DEFAULT 0
+        """)
+
+        # OPTIONAL:
+        # update old bookings with values
+
+        conn.execute("""
+            UPDATE bookings
+            SET amount = 200
+            WHERE amount = 0
+        """)
+
+        conn.commit()
+
+        message = "Database fixed successfully!"
+
+    except Exception as e:
+        message = str(e)
+
+    conn.close()
+
+    return message
+
+@app.route("/revenue")
+def revenue():
+
+    if "admin" not in session:
+        return redirect("/admin_login")
+
+    conn = get_db()
+
+    ticket_price = 200
+
+    # =========================
+    # TOTAL BOOKINGS
+    # =========================
+    total_bookings = conn.execute("""
+        SELECT COUNT(*)
+        FROM bookings
+    """).fetchone()[0] or 0
+
+    # =========================
+    # TOTAL REVENUE
+    # =========================
+    total_revenue = total_bookings * ticket_price
+
+    # =========================
+    # TODAY BOOKINGS
+    # =========================
+    today_bookings = conn.execute("""
+        SELECT COUNT(*)
+        FROM bookings
+        WHERE DATE(booking_time)=DATE('now')
+    """).fetchone()[0] or 0
+
+    # =========================
+    # TODAY REVENUE
+    # =========================
+    today_revenue = today_bookings * ticket_price
+
+    # =========================
+    # REVENUE GRAPH
+    # =========================
+    revenue_rows = conn.execute("""
+        SELECT DATE(booking_time), COUNT(*) * 200
+        FROM bookings
+        GROUP BY DATE(booking_time)
+        ORDER BY DATE(booking_time)
+    """).fetchall()
+
+    revenue_labels = []
+    revenue_data = []
+
+    for row in revenue_rows:
+        revenue_labels.append(row[0])
+        revenue_data.append(row[1])
+
+    # =========================
+    # BOOKINGS GRAPH
+    # =========================
+    booking_rows = conn.execute("""
+        SELECT DATE(booking_time), COUNT(*)
+        FROM bookings
+        GROUP BY DATE(booking_time)
+        ORDER BY DATE(booking_time)
+    """).fetchall()
+
+    booking_labels = []
+    booking_data = []
+
+    for row in booking_rows:
+        booking_labels.append(row[0])
+        booking_data.append(row[1])
+
+    # =========================
+    # TOP MOVIES
+    # =========================
+    movie_rows = conn.execute("""
+        SELECT movies.title, COUNT(bookings.id)
+        FROM bookings
+        JOIN movies
+        ON bookings.movie_id = movies.id
+        GROUP BY movies.title
+        ORDER BY COUNT(bookings.id) DESC
+        LIMIT 5
+    """).fetchall()
+
+    movie_labels = []
+    movie_data = []
+
+    for row in movie_rows:
+        movie_labels.append(row[0])
+        movie_data.append(row[1])
+
+    conn.close()
+
+    return render_template(
+        "revenue.html",
+        total_revenue=total_revenue,
+        total_bookings=total_bookings,
+        today_revenue=today_revenue,
+        today_bookings=today_bookings,
+        revenue_labels=revenue_labels,
+        revenue_data=revenue_data,
+        booking_labels=booking_labels,
+        booking_data=booking_data,
+        movie_labels=movie_labels,
+        movie_data=movie_data
+    )
+
 # =========================================================
 # MAIN
 # =========================================================
-
 if __name__ == "__main__":
 
     print("🚀 Server starting...")

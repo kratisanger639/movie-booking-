@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CinePlex • Manage Users</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+
+    min-height:100vh;
+    overflow-x:hidden;
+
+    color:white;
+
+    background:
+    linear-gradient(rgba(0,0,0,.82),rgba(0,0,0,.92)),
+    url('https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?q=80&w=1887&auto=format&fit=crop')
+    no-repeat center center/cover;
+
+    padding:40px;
+    position:relative;
+}
+
+/* GLOW EFFECTS */
+
+.glow1,
+.glow2{
+
+    position:fixed;
+    border-radius:50%;
+    filter:blur(120px);
+    z-index:0;
+}
+
+.glow1{
+
+    width:320px;
+    height:320px;
+
+    background:#2563eb;
+
+    top:-100px;
+    left:-80px;
+
+    opacity:.28;
+}
+
+.glow2{
+
+    width:320px;
+    height:320px;
+
+    background:#9333ea;
+
+    bottom:-100px;
+    right:-80px;
+
+    opacity:.28;
+}
+
+/* CONTAINER */
+
+.container{
+
+    max-width:1350px;
+    margin:auto;
+
+    position:relative;
+    z-index:2;
+}
+
+/* HEADER */
+
+.header{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    margin-bottom:40px;
+}
+
+.logo{
+
+    font-size:42px;
+    font-weight:800;
+    letter-spacing:2px;
+}
+
+.logo span{
+    color:#3b82f6;
+}
+
+.back-btn{
+
+    padding:14px 24px;
+
+    border:none;
+    border-radius:14px;
+
+    background:
+    linear-gradient(
+    135deg,
+    #2563eb,
+    #1d4ed8
+    );
+
+    color:white;
+
+    font-size:15px;
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.35s;
+}
+
+.back-btn:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:
+    0 12px 25px rgba(37,99,235,.35);
+}
+
+/* TITLE */
+
+.page-title{
+
+    text-align:center;
+
+    margin-bottom:12px;
+
+    font-size:54px;
+    font-weight:800;
+}
+
+.subtitle{
+
+    text-align:center;
+
+    color:#cbd5e1;
+
+    margin-bottom:45px;
+
+    font-size:18px;
+}
+
+/* STATS */
+
+.stats{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(220px,1fr));
+
+    gap:25px;
+
+    margin-bottom:40px;
+}
+
+.stat-card{
+
+    background:rgba(255,255,255,.06);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    backdrop-filter:blur(15px);
+
+    padding:30px;
+
+    border-radius:26px;
+
+    transition:.35s;
+
+    box-shadow:
+    0 15px 35px rgba(0,0,0,.45);
+}
+
+.stat-card:hover{
+
+    transform:
+    translateY(-8px)
+    scale(1.02);
+
+    background:rgba(255,255,255,.1);
+}
+
+.stat-card h3{
+
+    color:#cbd5e1;
+
+    margin-bottom:12px;
+
+    font-size:17px;
+}
+
+.stat-card p{
+
+    font-size:38px;
+    font-weight:800;
+
+    color:#60a5fa;
+}
+
+/* TABLE BOX */
+
+.table-box{
+
+    background:rgba(255,255,255,.06);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    backdrop-filter:blur(16px);
+
+    border-radius:30px;
+
+    padding:25px;
+
+    overflow-x:auto;
+
+    box-shadow:
+    0 20px 40px rgba(0,0,0,.45);
+}
+
+/* SEARCH */
+
+.search-box{
+
+    margin-bottom:25px;
+}
+
+.search-box input{
+
+    width:100%;
+
+    padding:16px 20px;
+
+    border:none;
+    outline:none;
+
+    border-radius:18px;
+
+    background:rgba(255,255,255,.08);
+
+    color:white;
+
+    font-size:15px;
+}
+
+.search-box input::placeholder{
+    color:#cbd5e1;
+}
+
+/* TABLE */
+
+table{
+
+    width:100%;
+    border-collapse:collapse;
+
+    min-width:1000px;
+}
+
+/* HEAD */
+
+th{
+
+    background:
+    linear-gradient(
+    135deg,
+    #2563eb,
+    #1d4ed8
+    );
+
+    padding:20px;
+
+    text-align:left;
+
+    font-size:15px;
+    font-weight:700;
+}
+
+/* BODY */
+
+td{
+
+    padding:20px;
+
+    border-bottom:
+    1px solid rgba(255,255,255,.08);
+
+    color:#e2e8f0;
+}
+
+tr{
+
+    transition:.3s;
+}
+
+tr:hover{
+
+    background:rgba(255,255,255,.08);
+}
+
+/* USER */
+
+.user{
+
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+.avatar{
+
+    width:45px;
+    height:45px;
+
+    border-radius:50%;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-weight:700;
+
+    background:
+    linear-gradient(
+    135deg,
+    #3b82f6,
+    #9333ea
+    );
+}
+
+/* STATUS */
+
+.status{
+
+    padding:8px 14px;
+
+    border-radius:30px;
+
+    font-size:13px;
+    font-weight:600;
+
+    display:inline-block;
+}
+
+.active{
+
+    background:rgba(34,197,94,.2);
+    color:#22c55e;
+}
+
+/* ACTIONS */
+
+.actions{
+
+    display:flex;
+    gap:12px;
+}
+
+.edit-btn,
+.delete-btn{
+
+    padding:10px 16px;
+
+    border:none;
+
+    border-radius:12px;
+
+    color:white;
+
+    cursor:pointer;
+
+    font-weight:600;
+
+    transition:.3s;
+}
+
+.edit-btn{
+
+    background:
+    linear-gradient(
+    135deg,
+    #2563eb,
+    #1d4ed8
+    );
+}
+
+.delete-btn{
+
+    background:
+    linear-gradient(
+    135deg,
+    #dc2626,
+    #991b1b
+    );
+}
+
+.edit-btn:hover,
+.delete-btn:hover{
+
+    transform:translateY(-2px);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+    .header{
+
+        flex-direction:column;
+        gap:20px;
+    }
+
+    .page-title{
+
+        font-size:40px;
+    }
+}
+
+@media(max-width:600px){
+
+    body{
+        padding:20px;
+    }
+
+    .page-title{
+
+        font-size:32px;
+    }
+
+    .subtitle{
+
+        font-size:15px;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="glow1"></div>
+<div class="glow2"></div>
+
+<div class="container">
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <div class="logo">
+            CINE<span>PLEX</span>
+        </div>
+
+        <a href="/admin">
+
+            <button class="back-btn">
+                ⬅ Back Dashboard
+            </button>
+
+        </a>
+
+    </div>
+
+    <!-- TITLE -->
+
+    <div class="page-title">
+        👥 Manage Users
+    </div>
+
+    <div class="subtitle">
+        View, manage and monitor all registered CinePlex users
+    </div>
+
+    <!-- STATS -->
+
+    <div class="stats">
+
+        <div class="stat-card">
+
+            <h3>Total Users</h3>
+
+            <p>{{ users|length }}</p>
+
+        </div>
+
+        <div class="stat-card">
+
+            <h3>Active Users</h3>
+
+            <p>1.2K</p>
+
+        </div>
+
+        <div class="stat-card">
+
+            <h3>Premium Users</h3>
+
+            <p>320</p>
+
+        </div>
+
+        <div class="stat-card">
+
+            <h3>New Today</h3>
+
+            <p>58</p>
+
+        </div>
+
+    </div>
+
+    <!-- TABLE -->
+
+    <div class="table-box">
+
+        <!-- SEARCH -->
+
+        <div class="search-box">
+
+            <input
+            type="text"
+            placeholder="🔍 Search users...">
+
+        </div>
+
+        <table>
+
+            <tr>
+
+                <th>User</th>
+                <th>ID</th>
+                <th>Email</th>
+                <th>Password</th>
+                <th>Status</th>
+                <th>Actions</th>
+
+            </tr>
+
+            {% for user in users %}
+
+            <tr>
+
+                <td>
+
+                    <div class="user">
+
+                        <div class="avatar">
+                            {{ user.name[0] }}
+                        </div>
+
+                        <div>
+                            {{ user.name }}
+                        </div>
+
+                    </div>
+
+                </td>
+
+                <td>
+                    #{{ user.id }}
+                </td>
+
+                <td>
+                    {{ user.email }}
+                </td>
+
+                <td>
+                    {{ user.password }}
+                </td>
+
+                <td>
+
+                    <span class="status active">
+                        Active
+                    </span>
+
+                </td>
+
+                <td>
+
+                    <div class="actions">
+
+                        <button class="edit-btn">
+                            ✏ Edit
+                        </button>
+
+                        <button class="delete-btn">
+                            🗑 Delete
+                        </button>
+
+                    </div>
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CinePlex • Admin Login</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    position:relative;
+    background:black;
+}
+
+/* BACKGROUND */
+
+.background{
+    position:absolute;
+    width:100%;
+    height:100%;
+
+    background:
+    linear-gradient(rgba(0,0,0,.78),rgba(0,0,0,.88)),
+    url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=1974&auto=format&fit=crop')
+    no-repeat center center/cover;
+
+    animation:zoomBg 18s infinite alternate;
+}
+
+@keyframes zoomBg{
+
+    from{
+        transform:scale(1);
+    }
+
+    to{
+        transform:scale(1.08);
+    }
+}
+
+/* GLOW EFFECTS */
+
+.glow1,
+.glow2{
+
+    position:absolute;
+    border-radius:50%;
+    filter:blur(120px);
+}
+
+.glow1{
+
+    width:280px;
+    height:280px;
+    background:#ef4444;
+
+    top:-60px;
+    left:-60px;
+
+    opacity:.35;
+}
+
+.glow2{
+
+    width:300px;
+    height:300px;
+    background:#2563eb;
+
+    bottom:-70px;
+    right:-70px;
+
+    opacity:.35;
+}
+
+/* LOGIN BOX */
+
+.login-box{
+
+    width:430px;
+    padding:50px 40px;
+
+    border-radius:30px;
+
+    position:relative;
+    z-index:2;
+
+    background:rgba(15,23,42,.82);
+
+    backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    box-shadow:
+    0 20px 60px rgba(0,0,0,.8),
+    0 0 30px rgba(59,130,246,.18);
+
+    animation:fadeUp 1s ease;
+}
+
+@keyframes fadeUp{
+
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* LOGO */
+
+.logo{
+
+    text-align:center;
+    margin-bottom:15px;
+
+    font-size:48px;
+    font-weight:800;
+    color:white;
+
+    letter-spacing:2px;
+}
+
+.logo span{
+    color:#ef4444;
+}
+
+/* TITLE */
+
+.title{
+
+    text-align:center;
+    color:white;
+    font-size:30px;
+    font-weight:700;
+
+    margin-bottom:10px;
+}
+
+.subtitle{
+
+    text-align:center;
+    color:#94a3b8;
+
+    margin-bottom:35px;
+    font-size:15px;
+}
+
+/* INPUT */
+
+.input-box{
+
+    position:relative;
+    margin-bottom:22px;
+}
+
+.input-box input{
+
+    width:100%;
+
+    padding:16px 18px;
+
+    border:none;
+    border-radius:16px;
+
+    background:#1e293b;
+
+    color:white;
+
+    font-size:15px;
+
+    transition:.35s;
+}
+
+.input-box input:focus{
+
+    outline:none;
+
+    transform:scale(1.02);
+
+    box-shadow:
+    0 0 20px rgba(59,130,246,.4);
+}
+
+/* LOGIN BUTTON */
+
+.login-btn{
+
+    width:100%;
+
+    padding:16px;
+
+    border:none;
+    border-radius:16px;
+
+    background:
+    linear-gradient(
+    135deg,
+    #ef4444,
+    #dc2626
+    );
+
+    color:white;
+
+    font-size:16px;
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:.35s;
+}
+
+.login-btn:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:
+    0 15px 30px rgba(239,68,68,.35);
+}
+
+/* FOOTER */
+
+.footer{
+
+    text-align:center;
+
+    margin-top:25px;
+
+    color:#94a3b8;
+    font-size:14px;
+}
+
+.footer a{
+
+    color:#38bdf8;
+    text-decoration:none;
+    font-weight:600;
+}
+
+/* ICON */
+
+.icon{
+
+    text-align:center;
+    font-size:65px;
+    margin-bottom:10px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:500px){
+
+    .login-box{
+
+        width:92%;
+        padding:40px 25px;
+    }
+
+    .logo{
+
+        font-size:38px;
+    }
+
+    .title{
+
+        font-size:25px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<div class="glow1"></div>
+<div class="glow2"></div>
+
+<div class="login-box">
+
+    <div class="icon">
+        🎬
+    </div>
+
+    <div class="logo">
+        CINE<span>PLEX</span>
+    </div>
+
+    <div class="title">
+        Admin Portal
+    </div>
+
+    <div class="subtitle">
+        Secure access to cinema management dashboard
+    </div>
+
+    <form method="POST">
+
+        <div class="input-box">
+
+            <input
+            type="text"
+            name="username"
+            placeholder="Enter Admin Username"
+            required>
+
+        </div>
+
+        <div class="input-box">
+
+            <input
+            type="password"
+            name="password"
+            placeholder="Enter Password"
+            required>
+
+        </div>
+
+        <button
+        type="submit"
+        class="login-btn">
+
+            Login to Dashboard
+
+        </button>
+
+    </form>
+
+    <div class="footer">
+
+        Back to
+        <a href="/">User Login</a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

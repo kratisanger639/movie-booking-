@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CinePlex • Manage Movies</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+
+    min-height:100vh;
+    overflow-x:hidden;
+    color:white;
+
+    background:
+    linear-gradient(rgba(0,0,0,.82),rgba(0,0,0,.92)),
+    url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=1974&auto=format&fit=crop')
+    no-repeat center center/cover;
+
+    padding:40px;
+    position:relative;
+}
+
+/* GLOW EFFECTS */
+
+.glow1,
+.glow2{
+
+    position:fixed;
+    border-radius:50%;
+    filter:blur(120px);
+    z-index:0;
+}
+
+.glow1{
+
+    width:300px;
+    height:300px;
+
+    background:#ef4444;
+
+    top:-80px;
+    left:-80px;
+
+    opacity:.25;
+}
+
+.glow2{
+
+    width:300px;
+    height:300px;
+
+    background:#2563eb;
+
+    bottom:-100px;
+    right:-80px;
+
+    opacity:.25;
+}
+
+/* CONTAINER */
+
+.container{
+
+    max-width:1350px;
+    margin:auto;
+
+    position:relative;
+    z-index:2;
+}
+
+/* HEADER */
+
+.header{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    margin-bottom:40px;
+}
+
+.logo{
+
+    font-size:42px;
+    font-weight:800;
+    letter-spacing:2px;
+}
+
+.logo span{
+    color:#ef4444;
+}
+
+.back-btn{
+
+    padding:14px 24px;
+
+    border:none;
+    border-radius:14px;
+
+    background:
+    linear-gradient(
+    135deg,
+    #ef4444,
+    #dc2626
+    );
+
+    color:white;
+
+    font-size:15px;
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.35s;
+}
+
+.back-btn:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:
+    0 12px 25px rgba(239,68,68,.35);
+}
+
+/* TITLE */
+
+.page-title{
+
+    text-align:center;
+
+    margin-bottom:12px;
+
+    font-size:54px;
+    font-weight:800;
+}
+
+.subtitle{
+
+    text-align:center;
+
+    color:#cbd5e1;
+
+    margin-bottom:45px;
+
+    font-size:18px;
+}
+
+/* FORM */
+
+.form-box{
+
+    background:rgba(255,255,255,.06);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    backdrop-filter:blur(16px);
+
+    padding:35px;
+
+    border-radius:30px;
+
+    margin-bottom:50px;
+
+    box-shadow:
+    0 20px 40px rgba(0,0,0,.45);
+}
+
+.form-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(250px,1fr));
+
+    gap:20px;
+}
+
+.form-box input,
+.form-box select{
+
+    width:100%;
+
+    padding:16px;
+
+    border:none;
+    outline:none;
+
+    border-radius:16px;
+
+    background:rgba(255,255,255,.08);
+
+    color:white;
+
+    font-size:15px;
+
+    transition:.3s;
+}
+
+.form-box input::placeholder{
+    color:#cbd5e1;
+}
+
+.form-box input:focus,
+.form-box select:focus{
+
+    background:rgba(255,255,255,.12);
+
+    transform:scale(1.02);
+
+    box-shadow:
+    0 0 20px rgba(239,68,68,.2);
+}
+
+.form-box select option{
+    color:black;
+}
+
+/* BUTTON */
+
+.add-btn{
+
+    width:100%;
+
+    padding:18px;
+
+    margin-top:25px;
+
+    border:none;
+    border-radius:18px;
+
+    background:
+    linear-gradient(
+    135deg,
+    #ef4444,
+    #dc2626
+    );
+
+    color:white;
+
+    font-size:18px;
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:.35s;
+}
+
+.add-btn:hover{
+
+    transform:
+    translateY(-4px)
+    scale(1.01);
+
+    box-shadow:
+    0 15px 30px rgba(239,68,68,.35);
+}
+
+/* MOVIE GRID */
+
+.movies-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(290px,1fr));
+
+    gap:35px;
+}
+
+/* CARD */
+
+.movie-card{
+
+    position:relative;
+
+    overflow:hidden;
+
+    border-radius:30px;
+
+    background:rgba(255,255,255,.06);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    backdrop-filter:blur(15px);
+
+    transition:.4s;
+
+    box-shadow:
+    0 20px 40px rgba(0,0,0,.45);
+}
+
+.movie-card:hover{
+
+    transform:
+    translateY(-10px)
+    scale(1.03);
+}
+
+/* IMAGE */
+
+.movie-card img{
+
+    width:100%;
+    height:380px;
+
+    object-fit:cover;
+}
+
+/* INFO */
+
+.movie-info{
+
+    padding:25px;
+}
+
+.movie-info h2{
+
+    font-size:28px;
+    margin-bottom:14px;
+}
+
+.movie-info p{
+
+    color:#cbd5e1;
+
+    margin-bottom:10px;
+
+    font-size:15px;
+}
+
+/* TAGS */
+
+.tags{
+
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+
+    margin-top:15px;
+}
+
+.tag{
+
+    padding:8px 14px;
+
+    border-radius:30px;
+
+    background:rgba(255,255,255,.08);
+
+    font-size:13px;
+}
+
+/* BUTTONS */
+
+.btns{
+
+    display:flex;
+    gap:15px;
+
+    margin-top:25px;
+}
+
+.delete-btn,
+.edit-btn{
+
+    flex:1;
+
+    text-align:center;
+
+    padding:14px;
+
+    border-radius:14px;
+
+    text-decoration:none;
+
+    color:white;
+
+    font-weight:600;
+
+    transition:.3s;
+}
+
+.delete-btn{
+
+    background:
+    linear-gradient(
+    135deg,
+    #dc2626,
+    #991b1b
+    );
+}
+
+.edit-btn{
+
+    background:
+    linear-gradient(
+    135deg,
+    #2563eb,
+    #1d4ed8
+    );
+}
+
+.delete-btn:hover,
+.edit-btn:hover{
+
+    transform:translateY(-3px);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+    .header{
+
+        flex-direction:column;
+        gap:20px;
+    }
+
+    .page-title{
+
+        font-size:40px;
+    }
+}
+
+@media(max-width:600px){
+
+    body{
+        padding:20px;
+    }
+
+    .page-title{
+
+        font-size:32px;
+    }
+
+    .subtitle{
+
+        font-size:15px;
+    }
+
+    .movie-card img{
+
+        height:320px;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="glow1"></div>
+<div class="glow2"></div>
+
+<div class="container">
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <div class="logo">
+            CINE<span>PLEX</span>
+        </div>
+
+        <a href="/admin">
+
+            <button class="back-btn">
+                ⬅ Back Dashboard
+            </button>
+
+        </a>
+
+    </div>
+
+    <!-- TITLE -->
+
+    <div class="page-title">
+        🎬 Manage Movies
+    </div>
+
+    <div class="subtitle">
+        Add, manage and organize all movies in your cinema platform
+    </div>
+
+    <!-- FORM -->
+
+    <div class="form-box">
+
+        <form method="POST" action="/add_movie">
+
+            <div class="form-grid">
+
+                <input
+                type="text"
+                name="movie_name"
+                placeholder="🎥 Movie Name"
+                required>
+
+                <input
+                type="text"
+                name="duration"
+                placeholder="⏰ Duration"
+                required>
+
+                <select name="genre" required>
+
+                    <option value="">
+                        🎭 Select Genre
+                    </option>
+
+                    <option>Action</option>
+                    <option>Drama</option>
+                    <option>Comedy</option>
+                    <option>Thriller</option>
+                    <option>Crime</option>
+                    <option>Sci-Fi</option>
+                    <option>Romance</option>
+                    <option>Horror</option>
+
+                </select>
+
+                <input
+                type="text"
+                name="poster"
+                placeholder="🖼 Poster URL"
+                required>
+
+            </div>
+
+            <button
+            type="submit"
+            class="add-btn">
+
+                ➕ Add New Movie
+
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- MOVIES -->
+
+    <div class="movies-grid">
+
+        {% for movie in movies %}
+
+        <div class="movie-card">
+
+            <img src="{{ movie.img }}" alt="movie">
+
+            <div class="movie-info">
+
+                <h2>{{ movie.title }}</h2>
+
+                <p>🎭 Genre : {{ movie.genre }}</p>
+
+                <p>⏰ Duration : {{ movie.duration }}</p>
+
+                <p>⭐ Rating : {{ movie.rating }}</p>
+
+                <div class="tags">
+
+                    <div class="tag">
+                        HD
+                    </div>
+
+                    <div class="tag">
+                        Trending
+                    </div>
+
+                    <div class="tag">
+                        CinePlex
+                    </div>
+
+                </div>
+
+                <div class="btns">
+
+                    <a
+                    href="#"
+                    class="edit-btn">
+
+                        ✏ Edit
+
+                    </a>
+
+                    <a
+                    href="/delete_movie/{{ movie.id }}"
+                    class="delete-btn">
+
+                        🗑 Delete
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,4 +1,3 @@
-
 let selectedMovieId = null;
 
 function selectMovie(id, title) {
